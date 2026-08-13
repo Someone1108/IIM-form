@@ -133,12 +133,14 @@ export default function VolunteerFormPage() {
   if (submitted) {
     return (
       <div className="page">
-        <div className="card confirmation">
-          <div className="check-icon">&#10003;</div>
-          <h2>Thanks for signing up!</h2>
-          <p>
-            The IIM team will contact you via your preferred method.
-          </p>
+        <div className="form-shell">
+          <div className="confirmation">
+            <div className="check-icon">&#10003;</div>
+            <h2>Thanks for signing up!</h2>
+            <p>
+              The IIM team will contact you via your preferred method.
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -146,20 +148,29 @@ export default function VolunteerFormPage() {
 
   return (
     <div className="page">
-      <div className="header">
-        <img src="/iim-logo.jpg" alt="IIM logo" className="logo" />
-        <h1>IIM Volunteer Sign-Up</h1>
-        <p>Join IIM Family Volunteer Sawa and help coordinate collection logistics.</p>
-      </div>
+      <div className="form-shell">
+        <div className="header-banner">
+          <img src="/iim-logo.jpg" alt="IIM logo" className="logo" />
+          <div className="eyebrow">International Idol Moksha</div>
+          <h1>Volunteer Sign-Up</h1>
+          <p>Join IIM Family Volunteer Sawa and help coordinate collection logistics.</p>
+          <svg
+            className="wave-divider"
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+          >
+            <path d="M0,30 C300,60 900,0 1200,30 L1200,60 L0,60 Z" fill="#fffdf8" />
+          </svg>
+        </div>
 
-      <div className="card">
+        <div className="card">
         <div className="privacy-notice">
           <p>
             IIM collects the information below to coordinate volunteers and
             collection logistics for IIM Family Volunteer Sawa. It is visible
             to the IIM coordination team only, kept for 12 months, and can be
             deleted on request by emailing{" "}
-            <a href="mailto:royaman2001@gmail.com">royaman2001@gmail.com</a>.
+            <a href="mailto:iidol.moksha@gmail.com">iidol.moksha@gmail.com</a>.
           </p>
         </div>
 
@@ -334,6 +345,7 @@ export default function VolunteerFormPage() {
 
           {submitError && <div className="submit-error">{submitError}</div>}
         </form>
+        </div>
       </div>
     </div>
   );

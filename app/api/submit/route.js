@@ -25,10 +25,12 @@ export async function POST(request) {
     );
   }
 
+  const phone = body.phone?.trim();
+
   const row = [
     new Date().toISOString(), // Timestamp
     body.fullName?.trim() ?? "", // Full Name
-    body.phone?.trim() ?? "", // Phone Number
+    phone ? `'${phone}` : "", // Phone Number (leading ' forces text, keeps leading 0/+)
     body.email?.trim() ?? "", // Email Address
     body.city?.trim() ?? "", // City
     body.suburb?.trim() ?? "", // Suburb

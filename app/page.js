@@ -47,6 +47,15 @@ const INITIAL_FORM = {
   availability: "",
 };
 
+function SectionHeader({ title }) {
+  return (
+    <div className="section-header">
+      <div className="section-rule" />
+      <h2>{title}</h2>
+    </div>
+  );
+}
+
 function RadioGroup({ name, options, value, onChange }) {
   return (
     <div className="radio-group">
@@ -86,11 +95,19 @@ export default function VolunteerFormPage() {
     if (!form.fullName.trim()) {
       nextErrors.fullName = "Full name is required.";
     }
+    if (!form.phone.trim()) {
+      nextErrors.phone = "Phone number is required.";
+    }
     if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       nextErrors.email = "Enter a valid email address.";
     }
-    if (form.city === "Other" && !form.cityOther.trim()) {
+    if (!form.city) {
+      nextErrors.city = "City is required.";
+    } else if (form.city === "Other" && !form.cityOther.trim()) {
       nextErrors.cityOther = "Please specify your city.";
+    }
+    if (!form.suburb.trim()) {
+      nextErrors.suburb = "Suburb is required.";
     }
 
     setErrors(nextErrors);
@@ -150,8 +167,13 @@ export default function VolunteerFormPage() {
     <div className="page">
       <div className="form-shell">
         <div className="header-banner">
-          <img src="/iim-logo.jpg" alt="IIM logo" className="logo" />
-          <div className="eyebrow">International Idol Moksha</div>
+          <div className="emblem">
+            <div className="emblem-line emblem-en">International Idol Moksha</div>
+            <div className="emblem-line emblem-hi">मूर्ति विसर्जन सेवा</div>
+            <div className="emblem-divider">
+              <span className="emblem-dot" />
+            </div>
+          </div>
           <h1>Volunteer Sign-Up</h1>
           <p>Join IIM Family Volunteer Sawa and help coordinate collection logistics.</p>
           <svg
@@ -159,7 +181,7 @@ export default function VolunteerFormPage() {
             viewBox="0 0 1200 60"
             preserveAspectRatio="none"
           >
-            <path d="M0,30 C300,60 900,0 1200,30 L1200,60 L0,60 Z" fill="#fffdf8" />
+            <path d="M0,30 C300,60 900,0 1200,30 L1200,60 L0,60 Z" fill="#f2ecd9" />
           </svg>
         </div>
 
@@ -168,8 +190,8 @@ export default function VolunteerFormPage() {
           <p>
             IIM collects the information below to coordinate volunteers and
             collection logistics for IIM Family Volunteer Sawa. It is visible
-            to the IIM coordination team only, kept for 12 months, and can be
-            deleted on request by emailing{" "}
+            to the IIM coordination team only, and can be deleted on request
+            by emailing{" "}
             <a href="mailto:iidol.moksha@gmail.com">iidol.moksha@gmail.com</a>.
           </p>
         </div>
@@ -202,6 +224,8 @@ export default function VolunteerFormPage() {
             </label>
           </div>
 
+          <SectionHeader title="Contact Details" />
+
           <div className="field">
             <label className="field-label" htmlFor="fullName">
               Full Name<span className="required-mark">*</span>
@@ -220,14 +244,16 @@ export default function VolunteerFormPage() {
 
           <div className="field">
             <label className="field-label" htmlFor="phone">
-              Phone Number
+              Phone Number<span className="required-mark">*</span>
             </label>
             <input
               type="tel"
               id="phone"
+              className={errors.phone ? "has-error" : ""}
               value={form.phone}
               onChange={(e) => setField("phone", e.target.value)}
             />
+            {errors.phone && <div className="error-text">{errors.phone}</div>}
           </div>
 
           <div className="field">
@@ -245,11 +271,24 @@ export default function VolunteerFormPage() {
           </div>
 
           <div className="field">
+            <div className="field-label">Preferred contact method</div>
+            <RadioGroup
+              name="contactMethod"
+              options={CONTACT_METHOD_OPTIONS}
+              value={form.contactMethod}
+              onChange={(value) => setField("contactMethod", value)}
+            />
+          </div>
+
+          <SectionHeader title="Location" />
+
+          <div className="field">
             <label className="field-label" htmlFor="city">
-              City
+              City<span className="required-mark">*</span>
             </label>
             <select
               id="city"
+              className={errors.city ? "has-error" : ""}
               value={form.city}
               onChange={(e) => setField("city", e.target.value)}
             >
@@ -260,6 +299,7 @@ export default function VolunteerFormPage() {
                 </option>
               ))}
             </select>
+            {errors.city && <div className="error-text">{errors.city}</div>}
             {form.city === "Other" && (
               <div style={{ marginTop: "0.6rem" }}>
                 <input
@@ -278,26 +318,20 @@ export default function VolunteerFormPage() {
 
           <div className="field">
             <label className="field-label" htmlFor="suburb">
-              Suburb
+              Suburb<span className="required-mark">*</span>
             </label>
             <input
               type="text"
               id="suburb"
+              className={errors.suburb ? "has-error" : ""}
               placeholder='e.g. "Box Hill", "Parramatta"'
               value={form.suburb}
               onChange={(e) => setField("suburb", e.target.value)}
             />
+            {errors.suburb && <div className="error-text">{errors.suburb}</div>}
           </div>
 
-          <div className="field">
-            <div className="field-label">Preferred contact method</div>
-            <RadioGroup
-              name="contactMethod"
-              options={CONTACT_METHOD_OPTIONS}
-              value={form.contactMethod}
-              onChange={(value) => setField("contactMethod", value)}
-            />
-          </div>
+          <SectionHeader title="Logistics & Capability" />
 
           <div className="field">
             <div className="field-label">Vehicle access</div>

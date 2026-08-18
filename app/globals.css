@@ -1,20 +1,23 @@
 :root {
-  --maroon: #7a1e2b;
-  --maroon-dark: #5e1620;
-  --cream: #f5efe1;
-  --card-bg: #fffdf8;
+  --maroon: #7a1f2b;
+  --maroon-dark: #5c1620;
+  --cream: #f2ecd9;
+  --card-bg: #f2ecd9;
   --green: #163832;
   --green-dark: #0f2925;
-  --gold: #c9a227;
-  --gold-dark: #a3821c;
+  --gold: #c0740c;
+  --gold-light: #f0b63a;
   --accent: var(--maroon);
   --accent-dark: var(--maroon-dark);
   --text: #2b2320;
   --text-muted: #7a6f60;
-  --border: #e3d9c4;
+  --border: #dcc9a3;
   --border-focus: var(--maroon);
   --error: #c0392b;
   --radius: 14px;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -30,8 +33,7 @@ body {
 body {
   background: var(--cream);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
 
@@ -44,56 +46,75 @@ body {
 .form-shell {
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 4px 18px rgba(122, 30, 43, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 18px rgba(122, 31, 43, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .header-banner {
   position: relative;
   background: var(--maroon);
-  padding: 2.5rem 1.75rem 3.25rem;
+  padding: 2.5rem 1.75rem 3.5rem;
   text-align: center;
 }
 
-.logo {
-  width: 176px;
-  height: 176px;
-  margin: 0 auto 1.1rem;
-  display: block;
-  object-fit: contain;
-  background: #170b04;
-  border: 3px solid var(--gold);
-  border-radius: 18px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+.emblem {
+  margin: 0 auto 1.3rem;
+  max-width: 340px;
 }
 
-.logo-placeholder {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--maroon-dark);
+.emblem-line {
+  text-align: center;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--gold-light);
+  -webkit-text-fill-color: transparent;
+}
+
+.emblem-en {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.emblem-hi {
+  font-family: var(--font-devanagari), var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.emblem-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-align: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
 }
 
-.eyebrow {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.72rem;
-  font-weight: 700;
-  margin-bottom: 0.6rem;
+.emblem-divider::before,
+.emblem-divider::after {
+  content: "";
+  height: 1px;
+  width: 52px;
+  background: var(--gold-light);
+  opacity: 0.85;
+}
+
+.emblem-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
 .header-banner h1 {
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 2rem;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
   color: #fff;
   margin: 0 0 0.6rem;
   font-weight: 700;
@@ -117,11 +138,11 @@ body {
 
 .card {
   background: var(--card-bg);
-  padding: 1.85rem 1.75rem 1.75rem;
+  padding: 1.85rem 1.75rem 2rem;
 }
 
 .privacy-notice {
-  background: var(--cream);
+  background: #fbf6e8;
   border: 1px solid var(--gold);
   border-radius: 10px;
   padding: 1rem 1.1rem;
@@ -136,6 +157,29 @@ body {
 
 .privacy-notice a {
   color: var(--maroon);
+}
+
+.section-header {
+  margin: 2.1rem 0 1.1rem;
+}
+
+.section-header:first-of-type {
+  margin-top: 0.4rem;
+}
+
+.section-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin: 0;
 }
 
 .field {
@@ -166,14 +210,14 @@ body {
   font-size: 1rem;
   font-family: inherit;
   color: var(--text);
-  background: #fff;
+  background: #fffdf6;
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(122, 30, 43, 0.15);
+  box-shadow: 0 0 0 3px rgba(122, 31, 43, 0.15);
 }
 
 .field input.has-error,
@@ -195,10 +239,15 @@ body {
 }
 
 .radio-option input {
-  accent-color: var(--maroon);
+  accent-color: var(--gold);
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+}
+
+.radio-option input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .checkbox-field {
@@ -209,11 +258,16 @@ body {
 }
 
 .checkbox-field input {
-  accent-color: var(--maroon);
+  accent-color: var(--gold);
   width: 18px;
   height: 18px;
   margin-top: 0.15rem;
   flex-shrink: 0;
+}
+
+.checkbox-field input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .checkbox-field label {
@@ -227,20 +281,25 @@ body {
 }
 
 .submit-btn {
+  display: block;
   width: 100%;
   background: var(--maroon);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--cream);
+  border: 1px solid var(--maroon);
+  border-radius: 999px;
+  padding: 0.9rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .submit-btn:hover:not(:disabled) {
   background: var(--maroon-dark);
+  border-color: var(--maroon-dark);
 }
 
 .submit-btn:disabled {
@@ -267,7 +326,7 @@ body {
   height: 56px;
   margin: 0 auto 1.1rem;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--gold-light);
   color: var(--green-dark);
   display: flex;
   align-items: center;
@@ -277,7 +336,7 @@ body {
 }
 
 .confirmation h2 {
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: var(--font-serif);
   margin: 0 0 0.5rem;
   font-size: 1.6rem;
 }
@@ -285,4 +344,31 @@ body {
 .confirmation p {
   color: rgba(255, 255, 255, 0.82);
   margin: 0;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 1.75rem 0.85rem 3rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.1rem 1.75rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+
+  .header-banner h1 {
+    font-size: 1.65rem;
+  }
+
+  .emblem-en {
+    font-size: 1.05rem;
+  }
+
+  .emblem-hi {
+    font-size: 1.15rem;
+  }
 }
